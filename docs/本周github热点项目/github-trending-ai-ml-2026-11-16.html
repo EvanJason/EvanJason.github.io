@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 本周 AI/ML 热门项目 Top 10 · 2026-11-16</title>
+<style>
+  :root{
+    --theme-1:#052e2b;
+    --theme-2:#0b5c50;
+    --theme-3:#0f766e;
+    --accent:#f5b942;
+    --ink:#12302c;
+    --ink-soft:#4a655f;
+    --card:rgba(255,255,255,.96);
+    --line:rgba(11,92,80,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(135deg,var(--theme-1) 0%,var(--theme-2) 48%,var(--theme-3) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 22px 60px}
+  header{color:#fff;text-align:center;margin-bottom:40px}
+  .kicker{
+    display:inline-block;font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+    color:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.28);
+    padding:6px 16px;border-radius:30px;margin-bottom:20px;
+  }
+  header h1{font-size:clamp(26px,5vw,44px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px;line-height:1.25}
+  header h1 .hl{color:var(--accent)}
+  header .sub{font-size:15px;color:rgba(255,255,255,.82);max-width:640px;margin:0 auto}
+  .meta{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:22px;
+    font-size:13px;color:rgba(255,255,255,.78)
+  }
+  .meta span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  .card{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.6);
+    border-radius:18px;
+    padding:24px 26px;
+    box-shadow:0 12px 34px rgba(2,32,28,.18);
+    position:relative;
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(2,32,28,.28)}
+  .rank{
+    position:absolute;top:-14px;left:24px;
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--theme-2),var(--theme-3));
+    color:#fff;font-weight:800;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 14px rgba(11,92,80,.35);
+  }
+  .card-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:8px}
+  .name-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .repo-name{
+    font-size:19px;font-weight:800;color:var(--theme-1);text-decoration:none;
+    word-break:break-word;
+  }
+  .repo-name:hover{color:var(--theme-3);text-decoration:underline;text-underline-offset:3px}
+  .owner{font-weight:500;color:var(--ink-soft)}
+  .lang{
+    font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;
+    background:rgba(11,92,80,.09);color:var(--theme-2);white-space:nowrap;
+  }
+  .stats{display:flex;gap:16px;flex-shrink:0;font-size:13px;align-items:center;padding-top:3px}
+  .stat{display:flex;align-items:center;gap:5px;color:var(--ink-soft);white-space:nowrap}
+  .stat b{color:var(--ink);font-weight:700}
+  .stat.week b{color:#b8860b}
+  .summary{margin:16px 0 14px;font-size:14.5px;color:#25463f}
+  .block{margin-top:12px}
+  .block h4{
+    font-size:12px;letter-spacing:.08em;color:var(--theme-2);
+    text-transform:uppercase;margin-bottom:7px;font-weight:700;
+  }
+  .feat{list-style:none;display:grid;gap:5px}
+  .feat li{position:relative;padding-left:18px;font-size:13.5px;color:#3a5751}
+  .feat li::before{
+    content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;
+    border-radius:50%;background:var(--theme-3);
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{
+    font-size:12px;padding:4px 11px;border-radius:8px;
+    background:linear-gradient(135deg,rgba(11,92,80,.10),rgba(15,118,110,.06));
+    border:1px solid var(--line);color:var(--theme-2);
+  }
+  footer{text-align:center;color:rgba(255,255,255,.72);font-size:12.5px;margin-top:44px;line-height:1.9}
+  footer a{color:rgba(255,255,255,.9)}
+  .divider{height:1px;background:var(--line);margin:18px 0 0}
+  @media(max-width:560px){
+    .wrap{padding:34px 14px 46px}
+    .card{padding:22px 18px}
+    .stats{width:100%;padding-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker">GitHub Trending · Weekly</span>
+    <h1>本周 <span class="hl">AI / ML</span> 热门项目 Top 10</h1>
+    <p class="sub">精选 GitHub 本周趋势榜中与人工智能、大模型、机器学习、智能体相关的热门开源项目，按本周新增 Star 数降序排列。</p>
+    <div class="meta">
+      <span><i class="dot"></i> 数据抓取时间：2026-11-16 10:39 (UTC+8)</span>
+      <span><i class="dot"></i> 维度：本周 Trending</span>
+      <span><i class="dot"></i> 共 10 个项目 · 本周合计 +48,546 Star</span>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <article class="card">
+      <div class="rank">1</div>
+      <div class="card-head">
+        <div class="name-line">
+          <a class="repo-name" href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener"><span class="owner">pingdotgg / </span>t3code</a>
+          <span class="lang">TypeScript</span>
+        </div>
+        <div class="stats">
+          <span class="stat">★ <b>61,626</b></span>
+          <span class="stat week">本周 <b>+9,260</b></span>
+        </div>
+      </div>
+      <p class="summary">一个让你从任意电脑或手机远程掌控 Claude Code、Codex 等 AI 编码智能体的控制台，把终端里的编码助手变成随时随地可用的服务。</p>
+      <div class="block"><h4>核心功能</h4>
+        <ul class="feat">
+          <li>跨设备远程驱动 Claude Code、Codex 等主流编码 Agent</li>
+          <li>统一管理多个编码会话与任务，实时查看 Agent 工作状态</li>
+          <li>轻量部署，手机与电脑浏览器即可操作，无需本地开发环境</li>
+        </ul>
+      </div>
+      <div class="block"><h4>适用场景</h4>
+        <div class="tags"><span class="tag">AI 编码</span><span class="tag">远程开发</span><span class="tag">Agent 管理</span><span class="tag">移动端办公</span></div>
+      </div>
+      <div class="divider"></div>
+    </article>
+
+    <!-- 2 -->
+    <article class="card">
+      <div class="rank">2</div>
+      <div class="card-head">
+        <div class="name-line">
+          <a class="repo-name" href="https://github.com/anthropics/skills" target="_blank" rel="noopener"><span class="owner">anthropics / </span>skills</a>
+          <span class="lang">Python</span>
+        </div>
+        <div class="stats">
+          <span class="stat">★ <b>195,409</b></span>
+          <span class="stat week">本周 <b>+6,077</b></span>
+        </div>
+      </div>
+      <p class="summary">Anthropic 官方开放的 Agent Skills 公共仓库，用一套标准化的「技能包」格式，把专业知识与工作流沉淀成可被 AI 智能体直接调用的模块。</p>
+      <div class="block"><h4>核心功能</h4>
+        <ul class="feat">
+          <li>提供 Agent Skills 开放标准与参考实现，规范技能的组织方式</li>
+          <li>内置文档处理、设计、企业等多领域示例技能，开箱即用</li>
+          <li>与 Claude 等智能体无缝集成，按需加载扩展能力</li>
+        </ul>
+      </div>
+      <div class="block"><h4>适用场景</h4>
+        <div class="tags"><span class="tag">Agent Skills</span><span class="tag">能力扩展</span><span class="tag">企业知识沉淀</span><span class="tag">Claude 生态</span></div>
+      </div>
+      <div class="divider"></div>
+    </article>
+
+    <!-- 3 -->
+    <article class="card">
+      <div class="rank">3</div>
+      <div class="card-head">
+        <div class="name-line">
+          <a class="repo-name" href="https://github.com/milind-soni/OpenMausBot" target="_blank" rel="noopener"><span class="owner">milind-soni / </span>OpenMausBot</a>
+          <span class="lang">TypeScript</span>
+        </div>
+        <div class="stats">
+          <span class="stat">★ <b>23,482</b></span>
+          <span class="stat week">本周 <b>+5,463</b></span>
+        </div>
+      </div>
+      <p class="summary">开源的 Grok 机器人替代方案，为机器人配备一台可自由操作的虚拟机，让 AI Agent 能像人一样真正使用电脑完成任务。</p>
+      <div class="block"><h4>核心功能</h4>
+        <ul class="feat">
+          <li>为 Bot 提供隔离的虚拟运行环境，可自主操作浏览器与应用</li>
+          <li>开源可自托管，自由接入模型与数据源，替代闭源 Grok Bot</li>
+          <li>支持任务编排与执行记录，过程可观测、可回溯</li>
+        </ul>
+      </div>
+      <div class="block"><h4>适用场景</h4>
+        <div class="tags"><span class="tag">AI 机器人</span><span class="tag">计算机操作</span><span class="tag">自动化代理</span><span class="tag">开源替代</span></div>
+      </div>
+      <div class="divider"></div>
+    </article>
+
+    <!-- 4 -->
+    <article class="card">
+      <div class="rank">4</div>
+      <div class="card-head">
+        <div class="name-line">
+          <a class="repo-name" href="https://github.com/google/elephant-goldfish-model" target="_blank" rel="noopener"><span class="owner">google / </span>elephant-goldfish-model</a>
+          <span class="lang">Python</span>
+        </div>
+        <div class="stats">
+          <span class="stat">★ <b>19,817</b></span>
+          <span class="stat week">本周 <b>+5,060</b></span>
+        </div>
+      </div>
+      <p class="summary">Google 开源的智能体插件，把软件的设计与评审流程交给 Agent 协作完成，让「设计—实现—审查」形成自动化闭环。</p>
+      <div class="block"><h4>核心功能</h4>
+        <ul class="feat">
+          <li>以 Agent 驱动软件方案设计与架构评审</li>
+          <li>自动审查代码与设计决策，给出结构化反馈</li>
+          <li>可嵌入现有研发工具链，团队协作共享设计上下文</li>
+        </ul>
+      </div>
+      <div class="block"><h4>适用场景</h4>
+        <div class="tags"><span class="tag">软件设计</span><span class="tag">代码评审</span><span class="tag">研发提效</span><span class="tag">Google 开源</span></div>
+      </div>
+      <div class="divider"></div>
+    </article>
+
+    <!-- 5 -->
+    <article class="card">
+      <div class="rank">5</div>
+      <div class="card-head">
+        <div class="name-line">
+          <a class="repo-name" href="https://github.com/ZhuLinsen/daily_stock_analysis" target="_blank" rel="noopener"><span class="owner">ZhuLinsen / </span>daily_stock_analysis</a>
+          <span class="lang">Python</span>
+        </div>
+        <div class="stats">
+          <span class="stat">★ <b>72,541</b></span>
+          <span class="stat week">本周 <b>+4,548</b></span>
+        </div>
+      </div>
+      <p class="summary">LLM 驱动的多市场股票智能分析系统，聚合行情与实时新闻，自动生成决策看板并推送，且支持零成本定时运行。</p>
+      <div class="block"><h4>核心功能</h4>
+        <ul class="feat">
+          <li>多源行情数据 + 实时新闻聚合，覆盖多个市场</li>
+          <li>大模型生成分析结论与可视化决策看板</li>
+          <li>自动推送结果，支持定时任务与零成本云端运行</li>
+        </ul>
+      </div>
+      <div class="block"><h4>适用场景</h4>
+        <div class="tags"><span class="tag">LLM 应用</span><span class="tag">量化分析</span><span class="tag">金融资讯</span><span class="tag">自动推送</span></div>
+      </div>
+      <div class="divider"></div>
+    </article>
+
+    <!-- 6 -->
+    <article class="card">
+      <div class="rank">6</div>
+      <div class="card-head">
+        <div class="name-line">
+          <a class="repo-name" href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener"><span class="owner">Leonxlnx / </span>taste-skill</a>
+          <span class="lang">JavaScript</span>
+        </div>
+        <div class="stats">
+          <span class="stat">★ <b>116,256</b></span>
+          <span class="stat week">本周 <b>+4,234</b></span>
+        </div>
+      </div>
+      <p class="summary">一套让编码智能体拥有「审美」的 Agent 技能，通过艺术指导、参考图和浏览器自检，替代千篇一律的模板化 AI 页面。</p>
+      <div class="block"><h4>核心功能</h4>
+        <ul class="feat">
+          <li>为编码 Agent 注入艺术方向与视觉品味规范</li>
+          <li>基于参考图驱动设计，避免通用化的廉价页面</li>
+          <li>浏览器实测校验，形成「生成—检查—修正」闭环</li>
+        </ul>
+      </div>
+      <div class="block"><h4>适用场景</h4>
+        <div class="tags"><span class="tag">Agent Skills</span><span class="tag">前端设计</span><span class="tag">UI 审美</span><span class="tag">页面生成</span></div>
+      </div>
+      <div class="divider"></div>
+    </article>
+
+    <!-- 7 -->
+    <article class="card">
+      <div class="rank">7</div>
+      <div class="card-head">
+        <div class="name-line">
+          <a class="repo-name" href="https://github.com/vercel-labs/agent-browser" target="_blank" rel="noopener"><span class="owner">vercel-labs / </span>agent-browser</a>
+          <span class="lang">Rust</span>
+        </div>
+        <div class="stats">
+          <span class="stat">★ <b>51,663</b></span>
+          <span class="stat week">本周 <b>+4,217</b></span>
+        </div>
+      </div>
+      <p class="summary">Vercel 实验室出品的浏览器自动化命令行工具，专为 AI 智能体设计，让 Agent 能稳定、可控地操作真实网页。</p>
+      <div class="block"><h4>核心功能</h4>
+        <ul class="feat">
+          <li>面向 Agent 优化的浏览器自动化 CLI，命令简洁易被调用</li>
+          <li>Rust 实现，性能高、资源占用低，适合大规模任务</li>
+          <li>支持页面导航、元素交互、截图与状态读取等完整操作</li>
+        </ul>
+      </div>
+      <div class="block"><h4>适用场景</h4>
+        <div class="tags"><span class="tag">浏览器自动化</span><span class="tag">AI Agent</span><span class="tag">Web 测试</span><span class="tag">数据采集</span></div>
+      </div>
+      <div class="divider"></div>
+    </article>
+
+    <!-- 8 -->
+    <article class="card">
+      <div class="rank">8</div>
+      <div class="card-head">
+        <div class="name-line">
+          <a class="repo-name" href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener"><span class="owner">addyosmani / </span>agent-skills</a>
+          <span class="lang">JavaScript</span>
+        </div>
+        <div class="stats">
+          <span class="stat">★ <b>117,971</b></span>
+          <span class="stat week">本周 <b>+3,889</b></span>
+        </div>
+      </div>
+      <p class="summary">面向 AI 编码智能体的生产级工程技能集合，把资深工程师的规范与经验封装成 Agent 可直接复用的技能包。</p>
+      <div class="block"><h4>核心功能</h4>
+        <ul class="feat">
+          <li>沉淀生产级工程规范：架构、测试、性能与安全最佳实践</li>
+          <li>技能模块化组织，按需加载，兼容主流编码 Agent</li>
+          <li>来源于真实项目经验，强调可靠性与可维护性</li>
+        </ul>
+      </div>
+      <div class="block"><h4>适用场景</h4>
+        <div class="tags"><span class="tag">AI 编码</span><span class="tag">工程规范</span><span class="tag">最佳实践</span><span class="tag">技能包</span></div>
+      </div>
+      <div class="divider"></div>
+    </article>
+
+    <!-- 9 -->
+    <article class="card">
+      <div class="rank">9</div>
+      <div class="card-head">
+        <div class="name-line">
+          <a class="repo-name" href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener"><span class="owner">harry0703 / </span>MoneyPrinterTurbo</a>
+          <span class="lang">Python</span>
+        </div>
+        <div class="stats">
+          <span class="stat">★ <b>143,833</b></span>
+          <span class="stat week">本周 <b>+2,920</b></span>
+        </div>
+      </div>
+      <p class="summary">利用 AI 大模型与自动化工作流，根据一个主题或关键词一键生成高清短视频，从文案、素材到成片全流程自动化。</p>
+      <div class="block"><h4>核心功能</h4>
+        <ul class="feat">
+          <li>主题 / 关键词驱动，一键生成高清短视频</li>
+          <li>大模型自动撰写文案、匹配素材与配音字幕</li>
+          <li>自动化工作流，批量产出，适合多平台内容分发</li>
+        </ul>
+      </div>
+      <div class="block"><h4>适用场景</h4>
+        <div class="tags"><span class="tag">AIGC</span><span class="tag">短视频生成</span><span class="tag">内容创作</span><span class="tag">自动化工作流</span></div>
+      </div>
+      <div class="divider"></div>
+    </article>
+
+    <!-- 10 -->
+    <article class="card">
+      <div class="rank">10</div>
+      <div class="card-head">
+        <div class="name-line">
+          <a class="repo-name" href="https://github.com/NVIDIA/auto-ontology" target="_blank" rel="noopener"><span class="owner">NVIDIA / </span>auto-ontology</a>
+          <span class="lang">Python</span>
+        </div>
+        <div class="stats">
+          <span class="stat">★ <b>13,038</b></span>
+          <span class="stat week">本周 <b>+2,878</b></span>
+        </div>
+      </div>
+      <p class="summary">NVIDIA 开源的 Python 框架，在数据之上自动构建语义化、基于图谱的推理层，让 LLM 与智能体的检索更精准、推理更可解释。</p>
+      <div class="block"><h4>核心功能</h4>
+        <ul class="feat">
+          <li>自动从数据构建本体与图谱化的语义推理层</li>
+          <li>生成确定性查询，显著提升上下文检索质量</li>
+          <li>面向 LLM / Agent 工作流，增强结果的可解释性</li>
+        </ul>
+      </div>
+      <div class="block"><h4>适用场景</h4>
+        <div class="tags"><span class="tag">知识图谱</span><span class="tag">RAG 检索</span><span class="tag">Agent 推理</span><span class="tag">可解释 AI</span></div>
+      </div>
+      <div class="divider"></div>
+    </article>
+
+  </div>
+
+  <footer>
+    <div>数据来源：<a href="https://github.com/trending?since=weekly" target="_blank" rel="noopener">GitHub Trending（Weekly 维度）</a>，并结合 Python / TypeScript / JavaScript 等语言周榜交叉筛选。</div>
+    <div>筛选口径：AI · LLM · 机器学习 · 深度学习 · GPT · Agent 等相关项目；按本周新增 Star 降序排列。数据为抓取时刻快照，数值可能随时间变化。</div>
+    <div>Generated by 深海如梦 · 2026-11-16</div>
+  </footer>
+
+</div>
+</body>
+</html>
