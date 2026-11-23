@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 本周 AI/ML 热门项目 Top 10 · 2026-11-23</title>
+<style>
+  :root{
+    --theme-1:#12060c;
+    --theme-2:#2a0817;
+    --theme-3:#4e0f2a;
+    --accent:#e9b486;
+    --accent-2:#f2d6c0;
+    --ink:#f6ecec;
+    --ink-soft:#c9aeb5;
+    --ink-dim:#9c7f88;
+    --card:rgba(255,255,255,.045);
+    --card-hover:rgba(255,255,255,.07);
+    --line:rgba(255,255,255,.10);
+    --line-strong:rgba(233,180,134,.32);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(155deg,var(--theme-1) 0%,var(--theme-2) 42%,var(--theme-3) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(900px 520px at 12% -6%,rgba(233,180,134,.13),transparent 62%),
+      radial-gradient(760px 460px at 92% 8%,rgba(122,20,58,.45),transparent 66%),
+      radial-gradient(680px 420px at 50% 108%,rgba(233,180,134,.07),transparent 70%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:56px 22px 64px}
+
+  /* ---------- header ---------- */
+  header{text-align:center;margin-bottom:46px}
+  .kicker{
+    display:inline-block;font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--accent-2);border:1px solid rgba(233,180,134,.34);
+    padding:7px 18px;border-radius:40px;margin-bottom:22px;
+  }
+  header h1{
+    font-size:clamp(27px,5vw,46px);font-weight:800;letter-spacing:-.02em;
+    line-height:1.22;margin-bottom:16px;
+  }
+  header h1 .hl{color:var(--accent)}
+  header .sub{
+    font-size:15px;color:var(--ink-soft);max-width:660px;margin:0 auto;
+  }
+  .stats{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px;
+  }
+  .stat{
+    min-width:132px;padding:14px 20px;text-align:center;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    backdrop-filter:blur(10px);
+  }
+  .stat b{display:block;font-size:21px;font-weight:700;color:var(--accent-2);letter-spacing:-.01em}
+  .stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+
+  /* ---------- section title ---------- */
+  .sec-title{
+    display:flex;align-items:center;gap:14px;margin:0 0 22px;
+    font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);
+  }
+  .sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:18px}
+  .card{
+    position:relative;padding:26px 26px 22px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    backdrop-filter:blur(12px);
+    transition:transform .22s ease,border-color .22s ease,background .22s ease;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-3px);background:var(--card-hover);border-color:var(--line-strong)}
+  .card.top{border-color:rgba(233,180,134,.28)}
+  .rank{
+    position:absolute;top:14px;right:20px;
+    font-size:44px;font-weight:800;line-height:1;
+    color:rgba(255,255,255,.055);letter-spacing:-.04em;
+    font-variant-numeric:tabular-nums;pointer-events:none;
+  }
+  .card.top .rank{color:rgba(233,180,134,.22)}
+  .head{display:flex;align-items:flex-start;gap:10px;padding-right:52px}
+  .head h2{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.4;word-break:break-word}
+  .head h2 a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
+  .head h2 a:hover{color:var(--accent);border-bottom-color:rgba(233,180,134,.5)}
+  .owner{display:block;font-size:12px;font-weight:500;color:var(--ink-dim);letter-spacing:.02em;margin-top:2px}
+
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;color:var(--ink-soft);
+    padding:3px 10px;border-radius:20px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .chip.star{color:#f4d9a8;border-color:rgba(233,180,134,.26);background:rgba(233,180,134,.07)}
+  .chip.gain{color:#ffd7d7;border-color:rgba(255,120,120,.24);background:rgba(255,120,120,.08);font-weight:600}
+  .chip.gain::before{content:"▲";font-size:8px;line-height:1}
+
+  .desc{margin-top:16px;font-size:14.5px;color:#ecdfe2}
+  .block{margin-top:16px}
+  .block h3{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);
+    margin-bottom:8px;font-weight:600;
+  }
+  .block ul{list-style:none}
+  .block li{
+    position:relative;padding-left:15px;font-size:13.5px;color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .block li::before{
+    content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;
+    background:rgba(233,180,134,.55);
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+  .tag{
+    font-size:12px;color:var(--accent-2);
+    padding:4px 11px;border-radius:6px;
+    background:rgba(233,180,134,.09);border:1px solid rgba(233,180,134,.18);
+  }
+
+  /* ---------- insight ---------- */
+  .insight{
+    margin-top:46px;padding:28px 30px;
+    background:linear-gradient(135deg,rgba(233,180,134,.09),rgba(255,255,255,.03));
+    border:1px solid rgba(233,180,134,.2);border-radius:18px;
+  }
+  .insight h3{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+  .insight ol{list-style:none;counter-reset:i}
+  .insight li{
+    counter-increment:i;position:relative;padding-left:30px;
+    font-size:14px;color:var(--ink-soft);margin-bottom:12px;
+  }
+  .insight li:last-child{margin-bottom:0}
+  .insight li::before{
+    content:counter(i,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.06em;
+  }
+  .insight strong{color:var(--ink);font-weight:700}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+    text-align:center;font-size:12.5px;color:var(--ink-dim);line-height:2;
+  }
+  footer a{color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted rgba(201,174,181,.4)}
+  footer a:hover{color:var(--accent)}
+
+  @media (max-width:560px){
+    .wrap{padding:38px 16px 48px}
+    .grid{grid-template-columns:1fr}
+    .card{padding:22px 20px 18px}
+    .rank{font-size:34px;top:12px;right:16px}
+    .head{padding-right:44px}
+    .stat{min-width:100px;padding:11px 14px}
+    .stat b{font-size:17px}
+    .insight{padding:22px 20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">GitHub Trending · Weekly</div>
+    <h1>本周 AI / ML 热门项目 <span class="hl">Top 10</span></h1>
+    <p class="sub">2026 年 11 月 17 日 — 11 月 23 日 · 从本周 Trending 中筛出 AI / 机器学习相关项目，按本周新增 Star 降序排列</p>
+    <div class="stats">
+      <div class="stat"><b>10</b><span>入榜项目</span></div>
+      <div class="stat"><b>+47,995</b><span>本周新增 Star</span></div>
+      <div class="stat"><b>4</b><span>Python 项目</span></div>
+      <div class="stat"><b>2026-11-23 09:40</b><span>数据抓取时间</span></div>
+    </div>
+  </header>
+
+  <div class="sec-title">Ranking · 按本周新增 Star 排序</div>
+
+  <div class="grid">
+
+    <!-- 01 -->
+    <article class="card top">
+      <div class="rank">01</div>
+      <div class="head">
+        <h2><a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">Claude-BugHunter</a>
+          <span class="owner">elementalsouls</span>
+        </h2>
+      </div>
+      <div class="row">
+        <span class="chip"><i class="dot" style="background:#3572A5"></i>Python</span>
+        <span class="chip star">★ 17,889</span>
+        <span class="chip gain">本周 +11,269</span>
+      </div>
+      <p class="desc">一套开箱即用的 Claude Code 技能包，把通用对话模型变成会做漏洞挖掘和外部红队测试的研究员，同时守住授权范围这条红线。</p>
+      <div class="block">
+        <h3>核心功能</h3>
+        <ul>
+          <li>83 个技能 + 15 个斜杠命令，覆盖 24 类核心漏洞；按你描述的目标自动加载对应技能，不用记命令名</li>
+          <li>从 681 份公开披露报告提炼检测模式、payload 与绕过对照表，提供可复用的漏洞利用链模板</li>
+          <li>企业侧攻击矩阵（M365 / Entra、Okta、vCenter、SSL-VPN、SharePoint、云 IAM）叠加 2024–2026 CVE 链，配 Burp MCP 与证据脱敏、报告交付流程</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag">授权漏洞赏金</span><span class="tag">甲方红队演练</span><span class="tag">安全靶场教学</span></div>
+    </article>
+
+    <!-- 02 -->
+    <article class="card top">
+      <div class="rank">02</div>
+      <div class="head">
+        <h2><a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">ECC</a>
+          <span class="owner">affaan-m</span>
+        </h2>
+      </div>
+      <div class="row">
+        <span class="chip"><i class="dot" style="background:#f1e05a"></i>JavaScript</span>
+        <span class="chip star">★ 309,047</span>
+        <span class="chip gain">本周 +5,444</span>
+      </div>
+      <p class="desc">给编码 Agent 装一套「操作系统」：把技能、记忆、规则、安全扫描固化下来，替代在每个提示词里重复描述同一套工作方式。</p>
+      <div class="block">
+        <h3>核心功能</h3>
+        <ul>
+          <li>72 个专用 agent + 328 个技能 + 99 个命令，覆盖规划、代码评审、构建修复、安全审计、架构与领域工作</li>
+          <li>hooks、规则、记忆与持续学习打通，会话摘要和「直觉」沉淀下来，跨会话保留项目上下文</li>
+          <li>内置 AgentShield 扫描提示词、钩子、MCP 配置、权限与密钥；支持 Claude Code、Codex、Cursor、Copilot、Qwen 等多种 harness，也可接自托管模型</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag">团队工程规范固化</span><span class="tag">长期维护的老项目</span><span class="tag">多 Agent 平台统一</span></div>
+    </article>
+
+    <!-- 03 -->
+    <article class="card top">
+      <div class="rank">03</div>
+      <div class="head">
+        <h2><a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">last30days-skill</a>
+          <span class="owner">mvanhorn</span>
+        </h2>
+      </div>
+      <div class="row">
+        <span class="chip"><i class="dot" style="background:#3572A5"></i>Python</span>
+        <span class="chip star">★ 72,751</span>
+        <span class="chip gain">本周 +4,731</span>
+      </div>
+      <p class="desc">一个 Agent 驱动的「人味」搜索引擎：聚合 Reddit、X、YouTube、TikTok、Hacker News、Polymarket 上真实用户的互动数据，而不是编辑挑选过的网页。</p>
+      <div class="block">
+        <h3>核心功能</h3>
+        <ul>
+          <li>并行检索十几路数据源，含 arXiv、Techmeme，以及公司话题下的专利申请与招聘页面</li>
+          <li>用点赞、投票、真金白银的市场赔率给结果打分排序，再由 AI judge 合成一份带引用的简报</li>
+          <li>零配置即可跑通 Reddit / HN / Polymarket / GitHub，向导里填入自己的 key 与浏览器会话即可解锁 X、YouTube、TikTok</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag">选题与趋势调研</span><span class="tag">用户口碑分析</span><span class="tag">投资与舆情跟踪</span></div>
+    </article>
+
+    <!-- 04 -->
+    <article class="card">
+      <div class="rank">04</div>
+      <div class="head">
+        <h2><a href="https://github.com/Tencent/LoopForge" target="_blank" rel="noopener">LoopForge</a>
+          <span class="owner">Tencent</span>
+        </h2>
+      </div>
+      <div class="row">
+        <span class="chip"><i class="dot" style="background:#00ADD8"></i>Go</span>
+        <span class="chip star">★ 5,675</span>
+        <span class="chip gain">本周 +4,316</span>
+      </div>
+      <p class="desc">腾讯开源的自托管编码 Agent 工作台：在 Docker 沙箱里把「一句需求 → 一个 PR」的流程固化成可重复执行的 SOP。</p>
+      <div class="block">
+        <h3>核心功能</h3>
+        <ul>
+          <li>Main Bot 对话式派活，自动开沙箱、检出仓库、按项目角色分派子 Agent，最后开 PR</li>
+          <li>SOP 引擎按「Agent 节点 → 脚本节点 → 人工审批节点 → 子 SOP」顺序执行，流程可复用、可审计</li>
+          <li>兼容 CodeBuddy、Codex、Claude Code、OpenCode、Cursor CLI、Kimi Code 等十余种 CLI，MIT 协议、部署在自己的基础设施上</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag">研发流程自动化</span><span class="tag">需要人工卡点的交付</span><span class="tag">企业内网部署</span></div>
+    </article>
+
+    <!-- 05 -->
+    <article class="card">
+      <div class="rank">05</div>
+      <div class="head">
+        <h2><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">skills</a>
+          <span class="owner">anthropics</span>
+        </h2>
+      </div>
+      <div class="row">
+        <span class="chip"><i class="dot" style="background:#3572A5"></i>Python</span>
+        <span class="chip star">★ 199,026</span>
+        <span class="chip gain">本周 +3,864</span>
+      </div>
+      <p class="desc">Anthropic 官方的 Agent Skills 示例库：用「一个文件夹 + 一份 SKILL.md」教 Claude 按固定流程完成专项任务，也是 Skills 标准的参考实现。</p>
+      <div class="block">
+        <h3>核心功能</h3>
+        <ul>
+          <li>成品技能横跨创意（艺术、音乐、设计）、工程（Web 测试、MCP 服务生成）与企业流程（品牌、沟通）三类</li>
+          <li>开源了支撑 Claude 文档创建与编辑能力的技能（Apache 2.0），可直接读改后自用</li>
+          <li>每个技能自包含（指令 + 脚本 + 资源），是学习 agentskills.io 标准、搭建私有技能库的模板</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag">私有技能库搭建</span><span class="tag">Agent Skills 学习</span><span class="tag">文档流水线</span></div>
+    </article>
+
+    <!-- 06 -->
+    <article class="card">
+      <div class="rank">06</div>
+      <div class="head">
+        <h2><a href="https://github.com/kajisho5/ffmpeg-skill" target="_blank" rel="noopener">ffmpeg-skill</a>
+          <span class="owner">kajisho5</span>
+        </h2>
+      </div>
+      <div class="row">
+        <span class="chip"><i class="dot" style="background:#3572A5"></i>Python</span>
+        <span class="chip star">★ 9,746</span>
+        <span class="chip gain">本周 +3,748</span>
+      </div>
+      <p class="desc">给编码 Agent 配一个本地视频剪辑器：42 个 FFmpeg 工具封装成机器可读的契约，剪完还能自己验片。</p>
+      <div class="block">
+        <h3>核心功能</h3>
+        <ul>
+          <li>字幕（弹出动画、卡拉 OK 逐字）、9:16 重构、静音检测、响度标准化、调色、防抖、抠像合成等 42 个可调用脚本</li>
+          <li>每步输出都带校验（时长、响度、平台安全区），并生成一个本地 review 页面逐条对照前后效果、直接写修改指令回传给 Agent</li>
+          <li>纯 Python 标准库实现，无云端、无 API key；Claude Code、Cursor、Codex 或任意 MCP 客户端都能接</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag">短视频切条</span><span class="tag">播客/课程成片</span><span class="tag">素材不出本地</span></div>
+    </article>
+
+    <!-- 07 -->
+    <article class="card">
+      <div class="rank">07</div>
+      <div class="head">
+        <h2><a href="https://github.com/milind-soni/OpenMausBot" target="_blank" rel="noopener">OpenMausBot</a>
+          <span class="owner">milind-soni</span>
+        </h2>
+      </div>
+      <div class="row">
+        <span class="chip"><i class="dot" style="background:#3178c6"></i>TypeScript</span>
+        <span class="chip star">★ 26,861</span>
+        <span class="chip gain">本周 +3,728</span>
+      </div>
+      <p class="desc">Grok Bot 的开源替代品：在聊天界面里养一队各有性格、各带一台云电脑的 AI 助手，像联系人一样对话。</p>
+      <div class="block">
+        <h3>核心功能</h3>
+        <ul>
+          <li>侧边栏每个 bot 都是一个真实 Agent（本地跑 Claude 或 Codex），人格、模型、云电脑、已连接应用各自独立</li>
+          <li>可以旁观它们干活，关键动作停下来等你批准，适合把长流程交给常驻 Agent</li>
+          <li>本地优先、自带模型 key；提供 macOS（签名公证）、Windows、Ubuntu / Fedora 安装包</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag">个人多 Agent 常驻</span><span class="tag">数据不出本地</span><span class="tag">小团队自动化</span></div>
+    </article>
+
+    <!-- 08 -->
+    <article class="card">
+      <div class="rank">08</div>
+      <div class="head">
+        <h2><a href="https://github.com/alibaba/open-code-review" target="_blank" rel="noopener">open-code-review</a>
+          <span class="owner">alibaba</span>
+        </h2>
+      </div>
+      <div class="row">
+        <span class="chip"><i class="dot" style="background:#00ADD8"></i>Go</span>
+        <span class="chip star">★ 55,427</span>
+        <span class="chip gain">本周 +3,700</span>
+      </div>
+      <p class="desc">阿里内部用了两年的 AI 代码评审助手，开源成 CLI：读 Git diff、带工具调用去问模型，产出带行号的评审意见。</p>
+      <div class="block">
+        <h3>核心功能</h3>
+        <ul>
+          <li>Agent 能读完整文件、搜代码库、交叉查看其他改动文件，避免只看 diff 的表面评审</li>
+          <li><code>ocr scan</code> 支持整文件审计，用来快速摸清没有有效 diff 的陌生仓库或目录</li>
+          <li>自建基准上，同等底座模型的精确率与 F1 高于通用 Agent，token 消耗约为其 1/9（主动用召回换信噪比）</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag">CI 里加 AI 评审</span><span class="tag">陌生代码库审计</span><span class="tag">大团队代码规范</span></div>
+    </article>
+
+    <!-- 09 -->
+    <article class="card">
+      <div class="rank">09</div>
+      <div class="head">
+        <h2><a href="https://github.com/ag-ui-protocol/ag-ui" target="_blank" rel="noopener">ag-ui</a>
+          <span class="owner">ag-ui-protocol</span>
+        </h2>
+      </div>
+      <div class="row">
+        <span class="chip"><i class="dot" style="background:#3178c6"></i>TypeScript</span>
+        <span class="chip star">★ 21,203</span>
+        <span class="chip gain">本周 +3,620</span>
+      </div>
+      <p class="desc">Agent 与前端的开放交互协议：用一条双向事件流，替掉每家框架各写一遍的自定义接线。</p>
+      <div class="block">
+        <h3>核心功能</h3>
+        <ul>
+          <li>标准化流式 token、回复中途的工具调用、共享状态更新、人工介入与子 Agent 派生等事件</li>
+          <li>1.0 规范已冻结并有 JSON Schema，TypeScript / Python / .NET SDK 由规范直接生成，且与 0.x 双向兼容</li>
+          <li>CLI 一键脚手架出 CopilotKit（Next.js）前端或终端客户端，接上你选的 Agent 框架</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag">Agent 产品前端</span><span class="tag">一套后端多端复用</span><span class="tag">框架解耦</span></div>
+    </article>
+
+    <!-- 10 -->
+    <article class="card">
+      <div class="rank">10</div>
+      <div class="head">
+        <h2><a href="https://github.com/GoogleChrome/modern-web-guidance-src" target="_blank" rel="noopener">modern-web-guidance-src</a>
+          <span class="owner">GoogleChrome</span>
+        </h2>
+      </div>
+      <div class="row">
+        <span class="chip"><i class="dot" style="background:#3178c6"></i>TypeScript</span>
+        <span class="chip star">★ 10,222</span>
+        <span class="chip gain">本周 +3,575</span>
+      </div>
+      <p class="desc">Chrome 团队把现代 Web 平台的最佳实践与浏览器兼容数据做成技能塞进编码 Agent，让它别再写老掉牙的写法。</p>
+      <div class="block">
+        <h3>核心功能</h3>
+        <ul>
+          <li>技能内嵌 Web 平台能力与兼容性数据，引导 Agent 从遗留写法转向现代 CSS / JS 方案</li>
+          <li>配套内容撰写、校准与评测工具链，公开 Eval 面板可量化 Agent 给出的建议质量</li>
+          <li>由 Chrome、Edge、Firefox、MDN 团队共同维护，属于跨厂商的「平台知识」供给</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag">前端团队补平台知识</span><span class="tag">Agent 输出质量评测</span><span class="tag">遗留代码现代化</span></div>
+    </article>
+
+  </div>
+
+  <section class="insight">
+    <h3>本周观察</h3>
+    <ol>
+      <li><strong>Top 10 全军覆没于 Agent 生态。</strong>十席里有九个直接是技能包、Agent 工具链或编排平台，剩下一个（modern-web-guidance）也是给 Agent 喂领域知识的技能库。换句话说，本周没有一个模型训练框架或推理引擎挤进前十。</li>
+      <li><strong>技能包的「垂直化」开始分胜负。</strong>上周还是泛化的 skills 合集霸榜，这周跑出的是带真实战绩的垂类包——8.3 万字的漏洞挖掘技能、42 个 FFmpeg 工具、阿里两年内部验证的评审 Agent。光有「许多技能」不够了，得说清在什么场景下降本多少。</li>
+      <li><strong>Agent 正在从「对话」走向「交付」。</strong>LoopForge 用 SOP + Docker 沙箱 + 人工审批把 Agent 接进交付流水线，ffmpeg-skill 让 Agent 自己验片，open-code-review 直接把评审挂进 CI。评价标准从「回答得好不好」变成「产物能不能直接合并」。</li>
+      <li><strong>顺手一提：</strong>唯一属性接近「模型本身」的 jingyaogong/minimind（两小时从零训出 64M 大模型，本周 +3,331）排在第 11，刚好被挤出榜单。</li>
+    </ol>
+  </section>
+
+  <footer>
+    <div>数据来源：<a href="https://github.com/trending?since=weekly" target="_blank" rel="noopener">GitHub Trending（Weekly）</a>，交叉参考 Python / TypeScript / JavaScript / Go / Rust 语言周榜与 GitHub REST API</div>
+    <div>Star 数与本周增量取自 Trending 页面原值，可能含四舍五入；筛选关键词：AI、LLM、machine-learning、deep-learning、GPT、agent</div>
+    <div>数据抓取时间：2026-11-23 09:40（GMT+8） · 整理：深海如梦</div>
+  </footer>
+
+</div>
+</body>
+</html>
