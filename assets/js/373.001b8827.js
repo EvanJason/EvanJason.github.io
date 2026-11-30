@@ -4456,7 +4456,7 @@ function generateUUID() {
 var lunr = __webpack_require__(31336);
 var lunr_default = /*#__PURE__*/__webpack_require__.n(lunr);
 ;// CONCATENATED MODULE: ./.docusaurus/@easyops-cn/docusaurus-search-local/default/generated-constants.js
-__webpack_require__(13976)((lunr_default()));(__webpack_require__(91728)/* .lunrLanguageZh */ .w)((lunr_default()));__webpack_require__(92853)((lunr_default()));const removeDefaultStopWordFilter=[];const language=["en","zh"];const searchIndexUrl="search-index{dir}.json?_=3c10608d";const searchResultLimits=8;const fuzzyMatchingDistance=1;
+__webpack_require__(13976)((lunr_default()));(__webpack_require__(91728)/* .lunrLanguageZh */ .w)((lunr_default()));__webpack_require__(92853)((lunr_default()));const removeDefaultStopWordFilter=[];const language=["en","zh"];const searchIndexUrl="search-index{dir}.json?_=4e094f54";const searchResultLimits=8;const fuzzyMatchingDistance=1;
 ;// CONCATENATED MODULE: ./node_modules/@easyops-cn/docusaurus-search-local/dist/client/client/utils/proxiedGeneratedConstants.js
 // This file is auto generated while building.
 
