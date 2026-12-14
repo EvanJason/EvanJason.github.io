@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 本周 AI/ML 热门项目 Top 10 · 2026-12-14</title>
+<style>
+  :root{
+    --bg-deep:#1A0E08; --bg-mid:#3A1E0E; --bg-soft:#63340F;
+    --accent:#FFB066; --accent-2:#FFD89B;
+    --text:#FDF4EA; --text-dim:#D8BFA6;
+    --card:rgba(255,255,255,.055); --card-border:rgba(255,176,102,.20);
+    --chip:rgba(255,200,130,.10); --chip-border:rgba(255,200,130,.30);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(1100px 680px at 10% -6%,rgba(255,176,102,.18),transparent 55%),
+      radial-gradient(1000px 620px at 94% 10%,rgba(255,216,155,.12),transparent 52%),
+      linear-gradient(158deg,var(--bg-deep) 0%,var(--bg-mid) 52%,var(--bg-soft) 100%);
+    background-attachment:fixed;min-height:100vh;line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px 60px}
+  header{padding:70px 0 38px;text-align:center}
+  .kicker{
+    display:inline-block;font-size:12px;letter-spacing:.22em;font-weight:600;color:var(--accent);
+    text-transform:uppercase;margin-bottom:18px;padding:7px 16px;border:1px solid var(--card-border);
+    border-radius:100px;background:var(--card);
+  }
+  h1{
+    font-size:clamp(27px,5.2vw,45px);line-height:1.2;font-weight:760;letter-spacing:-.02em;
+    background:linear-gradient(100deg,#fff 0%,var(--accent) 55%,var(--accent-2) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{margin-top:16px;font-size:15px;color:var(--text-dim);max-width:640px;margin-left:auto;margin-right:auto}
+  .meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .meta span{
+    font-size:12.5px;color:var(--text-dim);background:var(--card);
+    border:1px solid var(--card-border);border-radius:8px;padding:6px 12px;
+  }
+  .meta b{color:var(--accent);font-weight:650}
+  .list{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+  .card{
+    position:relative;background:var(--card);border:1px solid var(--card-border);border-radius:18px;
+    padding:24px 26px 22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:rgba(255,176,102,.5);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+  .rank{
+    position:absolute;top:22px;right:24px;font-size:34px;font-weight:800;line-height:1;
+    color:rgba(255,176,102,.16);letter-spacing:-.04em;
+  }
+  .card-head{padding-right:56px}
+  .title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .card h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .card h2 a{color:var(--text);text-decoration:none;transition:color .2s}
+  .card h2 a:hover{color:var(--accent)}
+  .ext{font-size:14px;color:var(--accent);margin-left:2px}
+  .lang{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-dim);
+    background:var(--chip);border:1px solid var(--chip-border);border-radius:100px;padding:3px 10px;
+  }
+  .lang i{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--lc),var(--lc2))}
+  .stats{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+  .stat{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+  .stat b{font-size:13px}
+  .star{color:var(--accent-2)}
+  .stat em{font-size:11.5px;color:var(--text-dim);font-style:normal;margin-left:3px}
+  .stat.up{color:var(--accent)}
+  .stat.up b{font-size:12px}
+  .sep{width:1px;height:14px;background:var(--card-border)}
+  .summary{margin-top:14px;font-size:14.6px;color:var(--text-dim)}
+  .block-label{
+    margin-top:18px;font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--accent);
+    text-transform:uppercase;
+  }
+  .features{margin:9px 0 0 2px;list-style:none}
+  .features li{position:relative;padding-left:18px;margin:6px 0;font-size:13.8px;color:var(--text-dim)}
+  .features li::before{
+    content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;
+    background:var(--accent);opacity:.85;
+  }
+  .scenes{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .scene{
+    font-size:12px;color:var(--text-dim);background:var(--chip);
+    border:1px solid var(--chip-border);border-radius:7px;padding:5px 11px;
+  }
+  footer{
+    text-align:center;margin-top:44px;padding-top:24px;border-top:1px solid var(--card-border);
+    font-size:12.5px;color:var(--text-dim);line-height:1.9;
+  }
+  footer a{color:var(--accent);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media(max-width:600px){
+    header{padding-top:48px} .card{padding:20px} .card-head{padding-right:34px}
+    .rank{font-size:26px;top:18px;right:18px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">GitHub Trending · Weekly</div>
+      <h1>本周 AI / ML 热门项目 Top 10</h1>
+      <p class="subtitle">按本周新增 Star 降序排列，精选 GitHub 周榜中最值得关注的 AI / 机器学习开源项目。</p>
+      <div class="meta">
+        <span>抓取时间 <b>2026-12-14 09:43 (GMT+8)</b></span>
+        <span>本周新增合计 <b>+77,203</b></span>
+        <span>维度 <b>Weekly</b></span>
+      </div>
+    </header>
+    <main class="list">
+    <article class="card">
+      <div class="rank">01</div>
+      <div class="card-head">
+        <div class="title-row">
+          <h2><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca <span class="ext">↗</span></a></h2>
+          <span class="lang" style="--lc:#3178c6;--lc2:#7fb0e8"><i></i>TypeScript</span>
+        </div>
+        <div class="stats">
+          <span class="stat"><b class="star">★</b> 179,873 <em>总 Star</em></span>
+          <span class="sep"></span>
+          <span class="stat up"><b>▲</b> +19,830 <em>本周新增</em></span>
+        </div>
+      </div>
+      <p class="summary">开源 AI Agent 编排平台：用你自己的 Claude Code / Codex / Grok 订阅，在桌面、手机和远程环境上运行一整支 bot 舰队。</p>
+      <div class="block-label">核心功能</div>
+      <ul class="features"><li>自带订阅与工具（BYO）：直接复用已有的 Claude Code / Codex 账号与本地/远程机器，无需额外付费</li><li>桌面 + 移动 + 远程运行时三端覆盖，随时从手机或 Slack 发起任务</li><li>在 Slack、Linear、GitHub 里 @ 一个 bot 修 bug，回来就是一个测试通过的 PR</li></ul>
+      <div class="block-label">适用场景</div>
+      <div class="scenes"><span class="scene">AI Agent 编排</span><span class="scene">编码自动化</span><span class="scene">远程调度</span><span class="scene">团队协作</span></div>
+    </article>
+    <article class="card">
+      <div class="rank">02</div>
+      <div class="card-head">
+        <div class="title-row">
+          <h2><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata <span class="ext">↗</span></a></h2>
+          <span class="lang" style="--lc:#f34b7d;--lc2:#f88faf"><i></i>C++</span>
+        </div>
+        <div class="stats">
+          <span class="stat"><b class="star">★</b> 62,632 <em>总 Star</em></span>
+          <span class="sep"></span>
+          <span class="stat up"><b>▲</b> +9,653 <em>本周新增</em></span>
+        </div>
+      </div>
+      <p class="summary">一键在自己电脑上跑大模型的开源推理引擎，覆盖 Windows / Linux / Mac 与 Intel / AMD / NVIDIA / Apple 全平台硬件。</p>
+      <div class="block-label">核心功能</div>
+      <ul class="features"><li>一键安装、无需账号，消费级硬件即可本地运行大语言模型</li><li>本地聊天、编码、图像处理一体化工作流，兼容主流编码工具</li><li>支持 Qwen4-35B-A3B 等主流模型，多硬件后端自动适配</li></ul>
+      <div class="block-label">适用场景</div>
+      <div class="scenes"><span class="scene">本地大模型</span><span class="scene">隐私优先</span><span class="scene">零云端依赖</span><span class="scene">个人开发者</span></div>
+    </article>
+    <article class="card">
+      <div class="rank">03</div>
+      <div class="card-head">
+        <div class="title-row">
+          <h2><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude <span class="ext">↗</span></a></h2>
+          <span class="lang" style="--lc:#dea584;--lc2:#f0cbb1"><i></i>Rust</span>
+        </div>
+        <div class="stats">
+          <span class="stat"><b class="star">★</b> 19,046 <em>总 Star</em></span>
+          <span class="sep"></span>
+          <span class="stat up"><b>▲</b> +8,800 <em>本周新增</em></span>
+        </div>
+      </div>
+      <p class="summary">把模型自动分摊到 GPU、内存和 SSD 上的开源推理引擎，让普通 Mac / PC 也能流畅跑大模型。</p>
+      <div class="block-label">核心功能</div>
+      <ul class="features"><li>跨 GPU / RAM / SSD 分层加载，突破显存限制运行更大的模型</li><li>兼容 Apple Silicon、NVIDIA、AMD、Intel，甚至纯 CPU</li><li>一键接入 Pi、OpenCode、Hermes、Codex 等常用编码 agent</li></ul>
+      <div class="block-label">适用场景</div>
+      <div class="scenes"><span class="scene">低配硬件</span><span class="scene">本地推理</span><span class="scene">Agent 后端</span><span class="scene">开源模型</span></div>
+    </article>
+    <article class="card">
+      <div class="rank">04</div>
+      <div class="card-head">
+        <div class="title-row">
+          <h2><a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsightai/hindsight <span class="ext">↗</span></a></h2>
+          <span class="lang" style="--lc:#3572A5;--lc2:#7fa8cf"><i></i>Python</span>
+        </div>
+        <div class="stats">
+          <span class="stat"><b class="star">★</b> 72,583 <em>总 Star</em></span>
+          <span class="sep"></span>
+          <span class="stat up"><b>▲</b> +7,709 <em>本周新增</em></span>
+        </div>
+      </div>
+      <p class="summary">会「学习」的 Agent 长期记忆系统：不止检索对话历史，而是让 agent 随时间真正成长，在长期记忆任务上达到 SOTA。</p>
+      <div class="block-label">核心功能</div>
+      <ul class="features"><li>学习式记忆（learn, not just remember），从交互中沉淀可演化记忆</li><li>替代 RAG 与知识图谱方案的长期记忆底座，附论文与 benchmark</li><li>提供 Python / TS 客户端与云服务，易于集成进现有 agent</li></ul>
+      <div class="block-label">适用场景</div>
+      <div class="scenes"><span class="scene">Agent 记忆</span><span class="scene">个性化助理</span><span class="scene">长期上下文</span><span class="scene">RAG 替代</span></div>
+    </article>
+    <article class="card">
+      <div class="rank">05</div>
+      <div class="card-head">
+        <div class="title-row">
+          <h2><a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">DietrichGebert/ponytail <span class="ext">↗</span></a></h2>
+          <span class="lang" style="--lc:#f1e05a;--lc2:#f7f39a"><i></i>JavaScript</span>
+        </div>
+        <div class="stats">
+          <span class="stat"><b class="star">★</b> 212,032 <em>总 Star</em></span>
+          <span class="sep"></span>
+          <span class="stat up"><b>▲</b> +6,037 <em>本周新增</em></span>
+        </div>
+      </div>
+      <p class="summary">让 AI agent 像「最懒的资深工程师」一样思考的 Agent Skill——最好的代码，是那些你根本没写的代码。</p>
+      <div class="block-label">核心功能</div>
+      <ul class="features"><li>极简主义编码约束：少写代码、避免过度工程，用更少实现解决问题</li><li>Ponytail 5 重构后：代码量 -53%、耗时 -41%、成本 -26%、token -45%</li><li>高风险逻辑的测试覆盖率从 68% 提升至 98%</li></ul>
+      <div class="block-label">适用场景</div>
+      <div class="scenes"><span class="scene">Agent Skill</span><span class="scene">代码精简</span><span class="scene">降本增效</span><span class="scene">Claude Code</span></div>
+    </article>
+    <article class="card">
+      <div class="rank">06</div>
+      <div class="card-head">
+        <div class="title-row">
+          <h2><a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">tt-a1i/archify <span class="ext">↗</span></a></h2>
+          <span class="lang" style="--lc:#f1e05a;--lc2:#f7f39a"><i></i>JavaScript</span>
+        </div>
+        <div class="stats">
+          <span class="stat"><b class="star">★</b> 109,690 <em>总 Star</em></span>
+          <span class="sep"></span>
+          <span class="stat up"><b>▲</b> +5,253 <em>本周新增</em></span>
+        </div>
+      </div>
+      <p class="summary">把想法、计划或代码库变成可交互图表或一页式答案的 Agent Skill，让复杂系统一眼看懂。</p>
+      <div class="block-label">核心功能</div>
+      <ul class="features"><li>支持 10 种图表类型与 4 种风格的一页式答案</li><li>架构诊断（Architecture Diagnosis）：分析代码库结构并给出解读</li><li>生成 1080p 故事讲解视频与 PR / MR 交互式 walkthrough</li></ul>
+      <div class="block-label">适用场景</div>
+      <div class="scenes"><span class="scene">架构可视化</span><span class="scene">代码理解</span><span class="scene">技术分享</span><span class="scene">方案讲解</span></div>
+    </article>
+    <article class="card">
+      <div class="rank">07</div>
+      <div class="card-head">
+        <div class="title-row">
+          <h2><a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect <span class="ext">↗</span></a></h2>
+          <span class="lang" style="--lc:#3572A5;--lc2:#7fa8cf"><i></i>Python</span>
+        </div>
+        <div class="stats">
+          <span class="stat"><b class="star">★</b> 12,020 <em>总 Star</em></span>
+          <span class="sep"></span>
+          <span class="stat up"><b>▲</b> +5,251 <em>本周新增</em></span>
+        </div>
+      </div>
+      <p class="summary">把任意流程、想法或问题设计成 ICM 工作区的 Agent Skill——用文件夹结构充当 agent 架构，让状态对人可读。</p>
+      <div class="block-label">核心功能</div>
+      <ul class="features"><li>Build 模式：从你的描述中抽取阶段与检查点，搭建最小可用工作区</li><li>Restructure 模式：审计并重构现有文件夹 / 仓库 / 笔记库</li><li>遵循开放 Agent Skills 格式，兼容 Codex、Gemini CLI、Claude Code、Cursor 等</li></ul>
+      <div class="block-label">适用场景</div>
+      <div class="scenes"><span class="scene">上下文工程</span><span class="scene">多 Agent 编排</span><span class="scene">工作流设计</span><span class="scene">知识管理</span></div>
+    </article>
+    <article class="card">
+      <div class="rank">08</div>
+      <div class="card-head">
+        <div class="title-row">
+          <h2><a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">affaan-m/ECC <span class="ext">↗</span></a></h2>
+          <span class="lang" style="--lc:#f1e05a;--lc2:#f7f39a"><i></i>JavaScript</span>
+        </div>
+        <div class="stats">
+          <span class="stat"><b class="star">★</b> 322,463 <em>总 Star</em></span>
+          <span class="sep"></span>
+          <span class="stat up"><b>▲</b> +5,046 <em>本周新增</em></span>
+        </div>
+      </div>
+      <p class="summary">Agent harness 性能优化系统，为 Claude Code / Codex / Cursor 等集成 skills、直觉、记忆、安全与研究优先的开发范式。</p>
+      <div class="block-label">核心功能</div>
+      <ul class="features"><li>Skills + Instincts（直觉）+ Memory 三位一体的 agent 能力体系</li><li>内置安全机制与 research-first（研究优先）开发流程</li><li>跨 Claude Code、Codex、OpenCode、Cursor 等多平台适配</li></ul>
+      <div class="block-label">适用场景</div>
+      <div class="scenes"><span class="scene">Agent 工具链</span><span class="scene">性能优化</span><span class="scene">工程规范</span><span class="scene">编码助手</span></div>
+    </article>
+    <article class="card">
+      <div class="rank">09</div>
+      <div class="card-head">
+        <div class="title-row">
+          <h2><a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">langbot-app/LangBot <span class="ext">↗</span></a></h2>
+          <span class="lang" style="--lc:#3572A5;--lc2:#7fa8cf"><i></i>Python</span>
+        </div>
+        <div class="stats">
+          <span class="stat"><b class="star">★</b> 24,433 <em>总 Star</em></span>
+          <span class="sep"></span>
+          <span class="stat up"><b>▲</b> +4,981 <em>本周新增</em></span>
+        </div>
+      </div>
+      <p class="summary">让 AI 在各类聊天软件里真正干活的开源平台，支持 Workflow、Agent、Knowledge 与插件体系。</p>
+      <div class="block-label">核心功能</div>
+      <ul class="features"><li>接入 Discord、Slack、Telegram、微信、企微、飞书、钉钉、QQ 等主流 IM</li><li>自动管理社群：答疑、参与讨论、维护秩序、处理重复事务</li><li>集成 GPT、DeepSeek、Claude、Gemini、Ollama 等模型，可自托管或在线使用</li></ul>
+      <div class="block-label">适用场景</div>
+      <div class="scenes"><span class="scene">聊天机器人</span><span class="scene">社群运营</span><span class="scene">智能客服</span><span class="scene">自托管</span></div>
+    </article>
+    <article class="card">
+      <div class="rank">10</div>
+      <div class="card-head">
+        <div class="title-row">
+          <h2><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui <span class="ext">↗</span></a></h2>
+          <span class="lang" style="--lc:#3178c6;--lc2:#7fb0e8"><i></i>TypeScript</span>
+        </div>
+        <div class="stats">
+          <span class="stat"><b class="star">★</b> 23,418 <em>总 Star</em></span>
+          <span class="sep"></span>
+          <span class="stat up"><b>▲</b> +4,643 <em>本周新增</em></span>
+        </div>
+      </div>
+      <p class="summary">生成式 UI（Generative UI）的开放标准：框架无关、流式优先的全栈框架，让 agent 直接生成交互式界面。</p>
+      <div class="block-label">核心功能</div>
+      <ul class="features"><li>紧凑的流式语言 OpenUI Lang，比 JSON 最多节省 67% token</li><li>官方支持 React、Vue、Svelte、Angular、SwiftUI、Jetpack Compose</li><li>同一输出可渲染为 Slack、Teams、Discord、Telegram、WhatsApp 原生交互消息</li></ul>
+      <div class="block-label">适用场景</div>
+      <div class="scenes"><span class="scene">生成式 UI</span><span class="scene">Agent 前端</span><span class="scene">跨平台消息</span><span class="scene">交互界面</span></div>
+    </article>
+    </main>
+    <footer>
+      数据来源：<a href="https://github.com/trending?since=weekly" target="_blank" rel="noopener">GitHub Trending（Weekly）</a> ＋ GitHub REST API 复核<br>
+      Star 总数为抓取时快照，本周新增 Star 取自 Trending 页面（可能含四舍五入）· 中文解读由公开 README 整理
+    </footer>
+  </div>
+</body>
+</html>
